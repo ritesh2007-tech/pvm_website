@@ -14,17 +14,9 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["400", "500", "600", "700"],
 });
 
-const LAST_WORDS = [
-  "PROGRAMMES",
-  "OPPORTUNITIES",
-  "EXPERIENCES",
-];
+const LAST_WORDS = ["PROGRAMMES", "OPPORTUNITIES", "EXPERIENCES"];
 
-const WORD_COLORS = [
-  "text-orange-700",
-  "text-[#8B5CF6]",
-  "text-[#0F766E]",
-];
+const WORD_COLORS = ["text-orange-700", "text-[#8B5CF6]", "text-[#0F766E]"];
 
 interface SkillProgramme {
   logo: string;
@@ -45,7 +37,6 @@ const SKILL_PROGRAMMES: SkillProgramme[] = [
       "Equipping students to get empowered in savings and investments.",
     bgImage: "/images/ca.png",
   },
-
   {
     logo: "/images/logos/schoolcinema.png",
     title: "SCHOOL CINEMAS",
@@ -54,7 +45,6 @@ const SKILL_PROGRAMMES: SkillProgramme[] = [
       "A curated film-based programme for nurturing life skills and values.",
     bgImage: "/images/sr.png",
   },
-
   {
     logo: "/images/logos/caca.png",
     title: "CHILDREN AGAINST CHILD ABUSE (CACA)",
@@ -64,17 +54,14 @@ const SKILL_PROGRAMMES: SkillProgramme[] = [
     bgImage: "/images/sr.png",
     fullWidth: true,
   },
-
   {
     logo: "/images/logos/bsg.png",
     title: "SCOUTS AND GUIDES / CUBS AND BULBULS",
     className: "CLASSES III AND V",
-    description:
-      "Be prepared. Do your best and aim to attain the best.",
+    description: "Be prepared. Do your best and aim to attain the best.",
     bgImage: "/images/ca.png",
     secondImage: "/images/sr.png",
   },
-
   {
     logo: "/images/logos/ncc.png",
     title: "NATIONAL CADET CORPS",
@@ -98,7 +85,6 @@ export default function SkillBuildingProgrammes() {
 
   return (
     <section className="w-full bg-white px-5 py-16 sm:px-8 md:px-12 lg:px-16 xl:px-20">
-
       {/* Main Title */}
       <div className="mb-12 text-center">
         <h1
@@ -117,164 +103,119 @@ export default function SkillBuildingProgrammes() {
       </div>
 
       {/* Cards */}
-      <div className="mx-auto grid w-full max-w-9xl grid-cols-1 gap-7 md:grid-cols-2">
-
-        {SKILL_PROGRAMMES.map((program, index) => (
-          <SkillProgrammeCard
-            key={`${program.title}-${index}`}
-            program={program}
-          />
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-7 md:grid-cols-2">
+        {SKILL_PROGRAMMES.map((program, i) => (
+          <SkillProgrammeCard key={`${program.title}-${i}`} program={program} />
         ))}
-
       </div>
     </section>
   );
 }
 
-function SkillProgrammeCard({
-  program,
-}: {
-  program: SkillProgramme;
-}) {
+function SkillProgrammeCard({ program }: { program: SkillProgramme }) {
+  const imageSizes = program.fullWidth
+    ? "100vw"
+    : "(max-width: 768px) 100vw, 50vw";
+
   return (
     <article
       className={`
         group
-        relative
-        min-h-[560px]
+        flex
         w-full
+        flex-col
         overflow-hidden
         rounded-[30px]
-        bg-neutral-100
+        border
+        border-neutral-200
+        bg-white
         shadow-sm
         transition-all
         duration-500
         hover:-translate-y-2
         hover:shadow-xl
-        sm:min-h-[600px]
-        lg:min-h-[640px]
         ${program.fullWidth ? "md:col-span-2" : ""}
       `}
     >
+      {/* Text Content - Top */}
+      <div className="p-6 sm:p-7 md:p-8 lg:p-9">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            {/* Class pill */}
+            <p
+              className={`${spaceGrotesk.className} inline-flex rounded-full bg-orange-900 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-white sm:text-sm`}
+            >
+              {program.className}
+            </p>
 
-      {/* Main Background Image */}
-      {program.bgImage && (
-        <Image
-          src={program.bgImage}
-          alt=""
-          fill
-          priority={false}
-          className="
-            object-cover
-            transition-transform
-            duration-700
-            group-hover:scale-105
-          "
-          sizes={
-            program.fullWidth
-              ? "100vw"
-              : "(max-width: 768px) 100vw, 50vw"
-          }
-        />
-      )}
+            {/* Title */}
+            <h2
+              className={`${spaceGrotesk.className} mt-4 break-words text-2xl font-semibold leading-tight tracking-[-0.5px] text-black sm:text-3xl lg:text-4xl`}
+            >
+              {program.title}
+            </h2>
+          </div>
 
-      {/* Background when no image */}
-      {!program.bgImage && (
-        <div className="absolute inset-0 bg-neutral-100" />
-      )}
-
-      {/* Dark Overlay */}
-      <div
-        className="
-          absolute
-          inset-0
-          bg-gradient-to-b
-          from-black/50
-          via-black/50
-          to-black/80
-        "
-      />
-
-      {/* Card Content */}
-      <div
-        className="
-          relative
-          z-10
-          flex
-          min-h-[560px]
-          flex-col
-          p-6
-          sm:min-h-[600px]
-          sm:p-7
-          md:p-8
-          lg:min-h-[640px]
-          lg:p-9
-        "
-      >
-
-        {/* Logo */}
-        <div
-          className="
-            flex
-            h-26
-            w-40
-            shrink-0
-            items-center
-            justify-center
-            overflow-hidden
-            rounded-2xl
-          "
-        >
-          {program.logo ? (
-            <Image
-              src={program.logo}
-              alt={`${program.title} logo`}
-              width={90}
-              height={90}
-              className="h-full w-full object-contain p-2"
-            />
-          ) : (
-            <div className="h-full w-full" />
+          {/* Logo */}
+          {program.logo && (
+            <div className="flex h-16 w-24 shrink-0 items-center justify-center sm:h-20 sm:w-28">
+              <Image
+                src={program.logo}
+                alt={`${program.title} logo`}
+                width={112}
+                height={80}
+                className="h-full w-full object-contain"
+              />
+            </div>
           )}
         </div>
 
-        {/* Second Photo - mainly for Scouts */}
-        {program.secondImage && (
-          <div className="absolute right-6 top-6 z-10 h-32 w-32 overflow-hidden rounded-2xl sm:right-8 sm:top-8 sm:h-40 sm:w-40">
+        {/* Description */}
+        <p
+          className={`${comfortaa.className} mt-4 max-w-3xl text-sm leading-7 text-neutral-600 sm:text-base`}
+        >
+          {program.description}
+        </p>
+      </div>
+
+      {/* Image - Bottom, fills the rest of the card */}
+      <div
+        className={`
+          relative
+          flex
+          min-h-[260px]
+          flex-1
+          gap-1
+          overflow-hidden
+          bg-neutral-200
+          sm:min-h-[320px]
+          ${program.fullWidth ? "lg:min-h-[420px]" : "lg:min-h-[360px]"}
+        `}
+      >
+        {program.bgImage && (
+          <div className="relative flex-1 overflow-hidden">
             <Image
-              src={program.secondImage}
-              alt=""
+              src={program.bgImage}
+              alt={program.title}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              sizes={program.secondImage ? "(max-width: 768px) 50vw, 25vw" : imageSizes}
             />
           </div>
         )}
 
-        {/* Bottom Content */}
-        <div className="mt-auto">
-
-          {/* Title */}
-          <h2
-            className={`${spaceGrotesk.className} text-4xl font-semibold leading-tight text-white sm:text-5xl`}
-          >
-            {program.title}
-          </h2>
-
-          {/* Class */}
-          <p
-            className={`${spaceGrotesk.className} mt-2 text-base font-medium text-white/90 sm:text-lg`}
-          >
-            {program.className}
-          </p>
-
-          {/* Description */}
-          <p
-            className={`${comfortaa.className} mt-5 max-w-3xl text-sm text-white/80 sm:text-base`}
-          >
-            {program.description}
-          </p>
-
-        </div>
+        {/* Second photo sits beside the first (Scouts) */}
+        {program.secondImage && (
+          <div className="relative flex-1 overflow-hidden">
+            <Image
+              src={program.secondImage}
+              alt={`${program.title} activity`}
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              sizes="(max-width: 768px) 50vw, 25vw"
+            />
+          </div>
+        )}
       </div>
     </article>
   );

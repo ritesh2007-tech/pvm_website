@@ -14,18 +14,9 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["400", "500", "600", "700"],
 });
 
-const LAST_WORDS = [
-  "OFFERED",
-  "AVAILABLE",
-  "ENRICHED",
-];
+const LAST_WORDS = ["OFFERED", "AVAILABLE", "ENRICHED"];
 
-const WORD_COLORS = [
-  "text-orange-700",
-  "text-[#8B5CF6]",
-  "text-[#0F766E]",
-
-];
+const WORD_COLORS = ["text-orange-700", "text-[#8B5CF6]", "text-[#0F766E]"];
 
 interface ReadingProgram {
   logo: string;
@@ -88,30 +79,31 @@ export default function ReadingProgramCards() {
 
   return (
     <section className="w-full bg-white px-5 py-16 sm:px-8 md:px-12 lg:px-16 xl:px-20">
-      
       {/* Main Title */}
-      <div className="mb-12 text-center">
-  <h1
-    className={`${spaceGrotesk.className} text-4xl font-light tracking-[-3px] text-black sm:text-5xl md:text-6xl lg:text-5xl`}
-  >
-    READING PROGRAMS{" "}
-    <span className="relative inline-block overflow-hidden align-bottom">
-      <span
-        key={index}
-        className={`inline-block ${WORD_COLORS[index]} animate-[wordSlideUp_0.7s_ease-in-out]`}
-      >
-        {LAST_WORDS[index]}
-      </span>
-    </span>
-  </h1>
-</div>
+      <div className="mb-12 text-center md:mb-16">
+        <h1
+          className={`${spaceGrotesk.className} text-4xl font-light tracking-[-3px] text-black sm:text-5xl md:text-6xl lg:text-5xl`}
+        >
+          READING PROGRAMS{" "}
+          <span className="relative inline-block overflow-hidden align-bottom">
+            <span
+              key={index}
+              className={`inline-block ${WORD_COLORS[index]} animate-[wordSlideUp_0.7s_ease-in-out]`}
+            >
+              {LAST_WORDS[index]}
+            </span>
+          </span>
+        </h1>
+      </div>
 
-      {/* Cards */}
-      <div className="mx-auto grid w-full max-w-9xl grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-2">
-        {READING_PROGRAMS.map((program, index) => (
+      {/* Alternating Rows */}
+      <div className="mx-auto flex w-full max-w-7xl flex-col">
+        {READING_PROGRAMS.map((program, i) => (
           <ReadingProgramCard
-            key={`${program.title}-${index}`}
+            key={`${program.title}-${i}`}
             program={program}
+            number={i + 1}
+            reversed={i % 2 === 1}
           />
         ))}
       </div>
@@ -121,128 +113,118 @@ export default function ReadingProgramCards() {
 
 function ReadingProgramCard({
   program,
+  number,
+  reversed,
 }: {
   program: ReadingProgram;
+  number: number;
+  reversed: boolean;
 }) {
   return (
     <article
       className="
         group
-        relative
-        min-h-[560px]
+        grid
         w-full
+        grid-cols-1
         overflow-hidden
-        rounded-[30px]
-        bg-neutral-100
-        shadow-sm
+      
         transition-all
         duration-500
-        hover:-translate-y-2
+        hover:-translate-y-1
         hover:shadow-xl
-        sm:min-h-[600px]
-        lg:min-h-[640px]
+        md:grid-cols-2
       "
     >
-      {/* Background Image */}
-      {program.bgImage && (
-        <Image
-          src={program.bgImage}
-          alt=""
-          fill
-          priority={false}
-          className="
-            object-cover
-            transition-transform
-            duration-700
-            group-hover:scale-105
-          "
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        />
-      )}
-
-      {/* Background when there is no image */}
-      {!program.bgImage && (
-        <div className="absolute inset-0 bg-neutral-100" />
-      )}
-
-      {/* Dark Overlay */}
+      {/* Image Side */}
       <div
-        className="
-          absolute
-          inset-0
-          bg-gradient-to-b
-          from-black/50
-          via-black/50
-          to-black/80
-        "
-      />
-
-      {/* Card Content */}
-      <div
-        className="
+        className={`
           relative
-          z-10
-          flex
-          min-h-[560px]
-          flex-col
-          p-6
-          sm:min-h-[600px]
-          sm:p-7
-          md:p-8
-          lg:min-h-[640px]
-          lg:p-9
-        "
+          aspect-[4/3]
+          w-full
+          overflow-hidden
+          bg-neutral-200
+          md:aspect-auto
+          md:min-h-[440px]
+          lg:min-h-[480px]
+          ${reversed ? "md:order-2" : "md:order-1"}
+        `}
       >
-        {/* Logo - Top Left */}
+        {program.bgImage && (
+          <Image
+            src={program.bgImage}
+            alt={program.title}
+            fill
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        )}
+
+        {/* Soft shade so the logo badge always reads clearly */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-transparent" />
+
+        {/* Logo Badge - outer corner of the image */}
         <div
-          className="
+          className={`
+            absolute
+            top-4
             flex
-            h-26
-            w-40
-            shrink-0
+            h-20
+            w-32
             items-center
             justify-center
-            overflow-hidden
-            rounded-2xl
-          "
+            p-2
+            shadow-lg
+            sm:top-5
+            sm:h-24
+            sm:w-36
+            ${reversed ? "right-4 sm:right-5" : "left-4 sm:left-5"}
+          `}
         >
-          {program.logo ? (
+          {program.logo && (
             <Image
               src={program.logo}
               alt={`${program.title} logo`}
-              width={90}
+              width={140}
               height={90}
-              className="h-full w-full object-contain p-2"
+              className="h-full w-full object-contain"
             />
-          ) : (
-            <div className="h-full w-full" />
           )}
         </div>
+      </div>
 
-        {/* Bottom Content */}
-        <div className="mt-auto">
+      {/* Content Side */}
+      <div
+        className={`
+          flex
+          flex-col
+          justify-center
+          p-7
+          sm:p-9
+          lg:p-12
+          ${reversed ? "md:order-1" : "md:order-2"}
+        `}
+      >
+        {/* Title */}
+        <h2
+          className={`${spaceGrotesk.className} mt-5 break-words text-3xl font-semibold leading-tight tracking-[-1px] text-black sm:text-4xl lg:text-5xl`}
+        >
+          {program.title}
+        </h2>
 
-          {/* Title */}
-          <h2
-            className={`${spaceGrotesk.className} text-4xl font-semibold leading-tight text-white sm:text-5xl`}
-          >
-            {program.title}
-          </h2>
+        {/* Class pill */}
+        <p
+          className={`${spaceGrotesk.className} mt-4 inline-flex w-fit rounded-full bg-black px-4 py-1.5 text-sm font-medium uppercase text-white`}
+        >
+          {program.className}
+        </p>
 
-          {/* Class */}
-          <p
-            className={`${spaceGrotesk.className} mt-2 text-base font-medium text-white/90 sm:text-lg`}
-          >
-            {program.className}
-          </p>
-
-          {/* Description */}
-          <p
-            className={`${comfortaa.className} mt-5 text-sm text-white/80 sm:text-base`}
-          >
-            {program.description}
-          </p>
-        </div>
+        {/* Description */}
+        <p
+          className={`${comfortaa.className} mt-6 max-w-lg text-sm leading-7 text-neutral-600 sm:text-base sm:leading-8`}
+        >
+          {program.description}
+        </p>
       </div>
     </article>
   );
