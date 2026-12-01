@@ -5,6 +5,7 @@ import PvmProvides from "@/components/home/pvmprovides"
 import InfoGridSection from "@/components/home/about"
 import StudentAchievements from "@/components/home/student"
 import FAQSection from "@/components/contact/faq"
+import DarkScrollSection from "@/components/home/fade"
 
 function page() {
   return (
@@ -12,7 +13,8 @@ function page() {
     <Hero/>  
     <InfoGridSection/>
     <AnnualPlanner/>
-    <StudentAchievements/>
+    {/* <StudentAchievements/> */}
+    <DarkScrollSection/>
     <Classes/>
     <PvmProvides/>
     </>
