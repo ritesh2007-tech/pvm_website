@@ -28,13 +28,14 @@ interface SkillProgramme {
   fullWidth?: boolean;
 }
 
+
 const SKILL_PROGRAMMES: SkillProgramme[] = [
   {
     logo: "/images/logos/moneysmart.png",
     title: "MONEY SMART PROGRAMME",
     className: "CLASSES VI TO X",
     description:
-      "Equipping students to get empowered in savings and investments.",
+      "NCFE Financial Literacy Programme that develops financial awareness and practical money-management skills. Students learn about savings and investments, along with the importance of making informed financial decisions.",
     bgImage: "/images/ca.png",
   },
   {
@@ -42,7 +43,7 @@ const SKILL_PROGRAMMES: SkillProgramme[] = [
     title: "SCHOOL CINEMAS",
     className: "CLASSES VI TO X",
     description:
-      "A curated film-based programme for nurturing life skills and values.",
+      "An innovative film-based learning module by LXL, featuring specially curated and meaningful movies followed by discussions. These sessions help students develop essential life skills, values, empathy and a better understanding of the world around them.",
     bgImage: "/images/sr.png",
   },
   {
@@ -50,7 +51,7 @@ const SKILL_PROGRAMMES: SkillProgramme[] = [
     title: "CHILDREN AGAINST CHILD ABUSE (CACA)",
     className: "CLASSES I TO X",
     description:
-      "Safeguarding oneself and expressing concerns confidently in times of need.",
+      "A dedicated weekly programme that builds essential life skills and creates a safety net for children. Students learn about their special rights, personal safety and breaking gender stereotypes. The programme also introduces POCSO (Protection of Children from Sexual Offences) Act, helping children understand child protection and express concerns confidently.",
     bgImage: "/images/sr.png",
     fullWidth: true,
   },

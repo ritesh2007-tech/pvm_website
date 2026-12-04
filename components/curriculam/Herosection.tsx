@@ -17,8 +17,8 @@ const comfortaa = Comfortaa({
 
 // Update these paths to wherever your logo files live
 const LOGOS = [
-  { src: "/images/logo3.png", alt: "PVM School logo" },
-  { src: "/images/cbse.png", alt: "CBSE logo" },
+  { src: "/images/logos/pvmlogo.webp", alt: "PVM School logo" },
+  { src: "/images/logos/cbse.webp", alt: "CBSE logo" },
 ];
 
 export default function HeroSection() {
@@ -30,13 +30,14 @@ export default function HeroSection() {
         {/* Background Video */}
         <video
           className="absolute inset-0 h-full w-full object-cover"
+          poster="/images/poster/curriculum.webp"
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
         >
-          <source src="/videos/curriculum.mp4" type="video/mp4" />
+          <source src="/images/poster/curriculum2.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/50" />
 
@@ -67,8 +68,8 @@ export default function HeroSection() {
                       sm:w-12
                       md:h-16
                       md:w-16
-                      lg:h-24
-                      lg:w-24
+                      lg:h-20
+                      lg:w-20
                       lg:p-1.5
                     "
                   >

@@ -20,7 +20,7 @@ export default function ContentVocational({
   skillsImage = "/images/ve1.png",
 }) {
   return (
-    <section className="bg-[#F2EDE1] py-20 px-6 md:px-12">
+    <section className="bg-white py-20 px-6 md:px-12">
       <div className="mx-auto max-w-4xl">
         {/* CBSE framing */}
         <p

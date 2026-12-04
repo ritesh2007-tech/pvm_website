@@ -35,19 +35,19 @@ const READING_PROGRAMS: ReadingProgram[] = [
     description:
       "A story-led reading program designed to build vocabulary, listening skills and reading confidence.",
     functionName: "Reading Program Offered",
-    bgImage: "/images/ca.png",
+    bgImage: "/images/curriculum/karadi_path.jpeg",
   },
   {
-    logo: "/images/logos/shortreads.png",
+    logo: "/images/logos/scholastic.webp",
     title: "SCHOLASTIC SHORT READS",
     className: "Classes V & VI",
     description:
       "Engaging short reads that encourage independent reading and strengthen comprehension skills.",
     functionName: "Reading Program Offered",
-    bgImage: "/images/sr.png",
+    bgImage: "/images/curriculum/shortreads.png",
   },
   {
-    logo: "/images/logos/shortreads.png",
+    logo: "/images/logos/scholastic.webp",
     title: "SCHOLASTIC LONG READY",
     className: "Classes VII & VIII",
     description:
@@ -174,7 +174,6 @@ function ReadingProgramCard({
             items-center
             justify-center
             p-2
-            shadow-lg
             sm:top-5
             sm:h-24
             sm:w-36

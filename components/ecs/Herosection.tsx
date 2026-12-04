@@ -34,7 +34,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-black/50" />
 
         {/* Content - Bottom Left */}
-        <div className="relative z-10 flex h-full items-center justify-center">
+        <div className="relative z-10 flex h-full text-center items-center justify-center">
           <div className="px-5">
             <h1
               className="font-[family-name:var(--font-sora)] text-3xl font-light tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl"
