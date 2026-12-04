@@ -6,11 +6,12 @@ import InfoGridSection from "@/components/home/about"
 import StudentAchievements from "@/components/home/student"
 import FAQSection from "@/components/contact/faq"
 import DarkScrollSection from "@/components/home/fade"
+import HeroSection from "@/components/home/HeroSection2"
 
 function page() {
   return (
     <>
-    <Hero/>  
+    <HeroSection/>
     <InfoGridSection/>
     <AnnualPlanner/>
     {/* <StudentAchievements/> */}
