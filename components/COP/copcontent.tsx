@@ -37,62 +37,68 @@ const outreachOtherImages = [
   "/images/CopImages/cop23.jpeg",
 ];
 
+// Alternating tall / short shapes create the Pinterest-style stagger.
+// Change or reorder these to adjust the rhythm.
+const RATIOS = [
+  "aspect-[3/4]", // tall
+  "aspect-[4/3]", // short
+  "aspect-[4/5]", // tall
+  "aspect-square", // medium
+  "aspect-[3/4]", // tall
+  "aspect-[5/4]", // short
+];
+
 export default function CommunityOutreachContent() {
   return (
-    <section className="relative bg-[#F7F5F1] pb-24 md:pb-32 px-6 md:px-16 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-
+    <section className="relative overflow-hidden bg-white px-6 pb-24 md:px-16 md:pb-32">
+      <div className="mx-auto max-w-7xl">
         {/* Statement */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7 }}
-          className="pt-8 border-t border-black/10 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
+          className="flex flex-col gap-6 border-t border-black/10 pt-8 md:flex-row md:items-end md:justify-between"
         >
-          <p className={`${fraunces.className} text-2xl md:text-3xl text-black max-w-2xl leading-snug`}>
+          <p
+            className={`${fraunces.className} max-w-2xl text-2xl leading-snug text-black md:text-3xl`}
+          >
             Building responsible citizens through{" "}
             <span className="italic text-black/45">meaningful action.</span>
           </p>
 
-          <p className={`${instrument.className} text-sm text-black/45 max-w-sm leading-relaxed`}>
+          <p
+            className={`${instrument.className} max-w-sm text-sm leading-relaxed text-black/45`}
+          >
             Community engagement gives students an opportunity to learn,
             contribute and understand the importance of responsibility
             beyond the school environment.
           </p>
         </motion.div>
 
-        {/* Photo Grid */}
-        <div className="mt-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-2">
+        {/* Masonry Photo Grid */}
+        <div className="mt-14 columns-2 gap-3 md:columns-3 md:gap-4">
           {outreachOtherImages.map((image, index) => (
             <motion.div
-              key={index}
+              key={image}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="group relative aspect-[4/3] overflow-hidden bg-black rounded-[10px]"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
+              className={`group relative mb-3 w-full break-inside-avoid overflow-hidden rounded-[10px] bg-black md:mb-4 ${
+                RATIOS[index % RATIOS.length]
+              }`}
             >
               <Image
                 src={image}
                 alt={`Community Outreach Programme ${index + 1}`}
                 fill
-                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 83vw, 33vw"
+                sizes="(max-width: 768px) 50vw, 33vw"
                 className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
-              {/* <div className="absolute top-3 left-3 z-10 w-10 h-10 md:w-12 md:h-12 p-1.5">
-                <Image
-                  src="/images/pvmLogo.png"
-                  alt="Prasan Vidya Mandir"
-                  fill
-                  className="object-contain"
-                  draggable={false}
-                />
-              </div> */}
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );
