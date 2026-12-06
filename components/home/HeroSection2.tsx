@@ -49,7 +49,7 @@ export default function HeroSection() {
           preload="metadata"
           aria-hidden="true"
         >
-          <source src="/videos/pvm.mp4" type="video/mp4" />
+          <source src="/videos/p.webm" type="video/webm" />
         </video>
 
         {/* Shading to keep the white text readable */}
