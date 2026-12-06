@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Montserrat } from "next/font/google";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -51,7 +52,7 @@ const NAV_LINKS: NavLink[] = [
     href: "/VocationalEducation",
   },
   {
-    label: "Experiential  Learning",
+    label: "Experiential Learning",
     href: "/ExperientialLearning",
   },
   {
@@ -75,133 +76,155 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`${montserrat.className} fixed right-3 top-3 z-[9999] flex max-w-[calc(100vw-24px)] flex-col items-end sm:right-5 sm:top-5 md:right-6 md:top-6`}
+      className={`${montserrat.className} fixed inset-x-0 top-2 z-[9999] flex items-center justify-between px-4 sm:top-3 sm:px-6 md:top-4 md:px-8`}
     >
-      {/* MENU BUTTON */}
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        aria-label={open ? "Close menu" : "Open menu"}
-        className="
-          relative
-          z-[10000]
-          flex
-          h-11
-          min-w-[82px]
-          shrink-0
-          touch-manipulation
-          select-none
-          items-center
-          justify-center
-          gap-2
-          rounded-full
-          bg-black
-          px-4
-          text-sm
-          font-medium
-          text-white
-          shadow-lg
-          transition-transform
-          duration-300
-          hover:scale-105
-          active:scale-95
-          sm:h-12
-          sm:min-w-[88px]
-          sm:px-5
-          sm:text-base
-        "
+      {/* LEFT LOGO */}
+      <a
+        href="/"
+        className="relative z-[10000] flex shrink-0 items-center"
+        aria-label="PVM Home"
       >
-        <MenuIcon open={open} />
-        <span>Menu</span>
-      </button>
+        <Image
+          src="/images/logos/pvm.png"
+          alt="PVM School Logo"
+          width={383}
+          height={211}
+          priority
+          className="h-auto w-[84px] object-contain sm:w-[100px] md:w-[116px]"
+        />
+      </a>
 
-      {/* NAVIGATION */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            className="
-              mt-3
-              flex
-              w-full
-              max-w-[calc(100vw-24px)]
-              flex-col
-              items-end
-              gap-2
-              sm:max-w-[520px]
-              md:max-w-[600px]
-            "
-          >
-            {NAV_LINKS.map((link, index) => (
-              <motion.a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                variants={{
-                  hidden: {
-                    opacity: 0,
-                    y: -12,
-                    scale: 0.94,
-                  },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    transition: {
-                      duration: 0.36,
-                      delay: index * (STEP_MS / 1000),
-                      ease: [0.16, 1, 0.3, 1],
+      {/* RIGHT MENU */}
+      <div className="relative flex items-center">
+        {/* MENU BUTTON */}
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="
+            relative
+            z-[10000]
+            flex
+            h-11
+            min-w-[82px]
+            shrink-0
+            touch-manipulation
+            select-none
+            items-center
+            justify-center
+            gap-2
+            rounded-full
+            bg-black
+            px-4
+            text-sm
+            font-medium
+            text-white
+            shadow-lg
+            transition-transform
+            duration-300
+            hover:scale-105
+            active:scale-95
+            sm:h-12
+            sm:min-w-[88px]
+            sm:px-5
+            sm:text-base
+          "
+        >
+          <MenuIcon open={open} />
+          <span>Menu</span>
+        </button>
+
+        {/* NAVIGATION */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              className="
+                absolute
+                right-0
+                top-full
+                mt-3
+                flex
+                w-max
+                max-w-[calc(100vw-24px)]
+                flex-col
+                items-end
+                gap-2
+                sm:max-w-[520px]
+                md:max-w-[600px]
+              "
+            >
+              {NAV_LINKS.map((link, index) => (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  variants={{
+                    hidden: {
+                      opacity: 0,
+                      y: -12,
+                      scale: 0.94,
                     },
-                  },
-                  exit: {
-                    opacity: 0,
-                    y: -8,
-                    scale: 0.96,
-                    transition: {
-                      duration: 0.18,
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: {
+                        duration: 0.36,
+                        delay: index * (STEP_MS / 1000),
+                        ease: [0.16, 1, 0.3, 1],
+                      },
                     },
-                  },
-                }}
-                className="
-                  flex
-                  min-h-11
-                  w-fit
-                  max-w-full
-                  touch-manipulation
-                  select-none
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-white
-                  px-4
-                  py-2
-                  text-right
-                  text-xs
-                  font-medium
-                  leading-tight
-                  text-black
-                  shadow-md
-                  transition-transform
-                  duration-200
-                  hover:scale-[1.02]
-                  hover:text-black/90
-                  active:scale-95
-                  sm:px-5
-                  sm:text-sm
-                  md:px-6
-                  md:text-base
-                "
-              >
-                <span className="mr-2 shrink-0">↪</span>
-                <span className="break-words">{link.label}</span>
-              </motion.a>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+                    exit: {
+                      opacity: 0,
+                      y: -8,
+                      scale: 0.96,
+                      transition: {
+                        duration: 0.18,
+                      },
+                    },
+                  }}
+                  className="
+                    flex
+                    min-h-11
+                    w-fit
+                    max-w-full
+                    touch-manipulation
+                    select-none
+                    items-center
+                    justify-center
+                    rounded-full
+                    bg-white
+                    px-4
+                    py-2
+                    text-right
+                    text-xs
+                    font-medium
+                    leading-tight
+                    text-black
+                    shadow-md
+                    transition-transform
+                    duration-200
+                    hover:scale-[1.02]
+                    hover:text-black/90
+                    active:scale-95
+                    sm:px-5
+                    sm:text-sm
+                    md:px-6
+                    md:text-base
+                  "
+                >
+                  <span className="mr-2 shrink-0">↪</span>
+                  <span className="break-words">{link.label}</span>
+                </motion.a>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </nav>
   );
 }
