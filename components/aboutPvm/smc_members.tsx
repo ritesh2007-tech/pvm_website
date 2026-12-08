@@ -1,5 +1,5 @@
 "use client";
-import { Space_Grotesk, Poppins } from "next/font/google";
+import { Space_Grotesk, Poppins } from "@/lib/fontsource";
 
 interface Member {
   id: number;

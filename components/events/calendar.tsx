@@ -3,7 +3,7 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { annualPlannerData } from "@/data/annualplannerdata";
-import { Space_Grotesk, Comfortaa } from "next/font/google";
+import { Space_Grotesk, Comfortaa } from "@/lib/fontsource";
 
 const spacegrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["300","400","500","600","700"] });
 const comfortaa = Comfortaa({ subsets: ["latin"], weight: ["300","400","500","600","700"] });

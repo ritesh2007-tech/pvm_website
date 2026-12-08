@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Comfortaa, Sora } from "next/font/google";
+import { Comfortaa, Sora } from "@/lib/fontsource";
 
 const sora = Sora({ subsets: ["latin"], weight: ["600", "700", "800"] });
 
@@ -14,7 +14,7 @@ const sora = Sora({ subsets: ["latin"], weight: ["600", "700", "800"] });
  * holding an eyebrow ("Our Motto") and a bold Sora headline ("Learn to
  * Lead").
  *
- * Requires `next/font/google` (built into Next.js, no install needed).
+ * Uses locally hosted Fontsource font files.
  *
  * Drop this file into e.g. `components/OurMottoHero.tsx` and use it in
  * `app/page.tsx`:

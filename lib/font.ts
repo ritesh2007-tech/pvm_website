@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { Space_Grotesk, Montserrat } from "next/font/google";
+import { Space_Grotesk } from "./fontsource";
 
 export const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -7,11 +7,6 @@ export const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-export const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
 export const humane = localFont({
   src: "../public/fonts/static/Humane-Medium.ttf",
   variable: "--font-humane",

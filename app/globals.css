@@ -1,8 +1,95 @@
 @import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/comfortaa";
+@import "@fontsource-variable/sora";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/teachers";
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/anek-tamil";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/montserrat/latin-100.css";
+@import "@fontsource/montserrat/latin-200.css";
+@import "@fontsource/montserrat/latin-300.css";
+@import "@fontsource/montserrat/latin-400.css";
+@import "@fontsource/montserrat/latin-500.css";
+@import "@fontsource/montserrat/latin-600.css";
+@import "@fontsource/montserrat/latin-700.css";
+@import "@fontsource/montserrat/latin-800.css";
+@import "@fontsource/montserrat/latin-900.css";
+@import "@fontsource/poppins/latin-100.css";
+@import "@fontsource/poppins/latin-200.css";
+@import "@fontsource/poppins/latin-300.css";
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/poppins/latin-700.css";
+@import "@fontsource/poppins/latin-800.css";
+@import "@fontsource/poppins/latin-900.css";
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-space-grotesk: "Space Grotesk Variable", sans-serif;
+  --font-comfortaa: "Comfortaa Variable", sans-serif;
+  --font-sora: "Sora Variable", sans-serif;
+  --font-fraunces: "Fraunces Variable", serif;
+  --font-instrument-sans: "Instrument Sans Variable", sans-serif;
+  --font-geist-sans: "Geist Variable", sans-serif;
+  --font-geist-mono: "Geist Mono Variable", monospace;
+  --font-teachers: "Teachers Variable", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-cormorant-garamond: "Cormorant Garamond Variable", serif;
+  --font-outfit: "Outfit Variable", sans-serif;
+  --font-anek-tamil: "Anek Tamil Variable", sans-serif;
+  --font-figtree: "Figtree Variable", sans-serif;
+  --font-dm-sans: "DM Sans Variable", sans-serif;
+  --font-body: "Sora Variable", sans-serif;
+  --font-label: "Comfortaa Variable", sans-serif;
+  --font-display: "Space Grotesk Variable", sans-serif;
+}
+
+@layer utilities {
+  .font-space-grotesk { font-family: var(--font-space-grotesk); }
+  .font-comfortaa { font-family: var(--font-comfortaa); }
+  .font-sora { font-family: var(--font-sora); }
+  .font-fraunces { font-family: var(--font-fraunces); }
+  .font-instrument-sans { font-family: var(--font-instrument-sans); }
+  .font-geist { font-family: var(--font-geist-sans); }
+  .font-geist-mono { font-family: var(--font-geist-mono); }
+  .font-teachers { font-family: var(--font-teachers); }
+  .font-poppins { font-family: var(--font-poppins); }
+  .font-cormorant-garamond { font-family: var(--font-cormorant-garamond); }
+  .font-outfit { font-family: var(--font-outfit); }
+  .font-anek-tamil { font-family: var(--font-anek-tamil); }
+  .font-figtree { font-family: var(--font-figtree); }
+  .font-dm-sans { font-family: var(--font-dm-sans); }
+  .font-montserrat { font-family: var(--font-montserrat); }
+
+  .font-variable-space-grotesk { --font-space-grotesk: "Space Grotesk Variable", sans-serif; }
+  .font-variable-comfortaa { --font-comfortaa: "Comfortaa Variable", sans-serif; }
+  .font-variable-sora { --font-sora: "Sora Variable", sans-serif; }
+  .font-variable-fraunces { --font-fraunces: "Fraunces Variable", serif; }
+  .font-variable-instrument-sans { --font-instrument-sans: "Instrument Sans Variable", sans-serif; }
+  .font-variable-geist-sans { --font-geist-sans: "Geist Variable", sans-serif; }
+  .font-variable-geist-mono { --font-geist-mono: "Geist Mono Variable", monospace; }
+  .font-variable-teachers { --font-teachers: "Teachers Variable", sans-serif; }
+  .font-variable-poppins { --font-poppins: "Poppins", sans-serif; }
+  .font-variable-cormorant-garamond { --font-cormorant-garamond: "Cormorant Garamond Variable", serif; }
+  .font-variable-outfit { --font-outfit: "Outfit Variable", sans-serif; }
+  .font-variable-anek-tamil { --font-anek-tamil: "Anek Tamil Variable", sans-serif; }
+  .font-variable-figtree { --font-figtree: "Figtree Variable", sans-serif; }
+  .font-variable-dm-sans { --font-dm-sans: "DM Sans Variable", sans-serif; }
+  .font-variable-body { --font-body: "Sora Variable", sans-serif; }
+  .font-variable-label { --font-label: "Comfortaa Variable", sans-serif; }
+  .font-variable-display { --font-display: "Space Grotesk Variable", sans-serif; }
 }
 
 @theme inline {

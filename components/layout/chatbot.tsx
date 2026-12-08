@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
-import { Poppins } from 'next/font/google'
+import { Poppins } from '@/lib/fontsource'
 
 const poppins = Poppins({
   subsets: ['latin'],

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { Sora } from "next/font/google";
+import { Sora } from "@/lib/fontsource";
 
 const sora = Sora({
   subsets: ["latin"],

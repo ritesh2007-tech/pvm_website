@@ -1,15 +1,10 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Space_Grotesk, Comfortaa } from "next/font/google";
+import { Space_Grotesk, Comfortaa } from "@/lib/fontsource";
 import { annualPlannerData } from "@/data/annualplannerdata";
-import { Montserrat } from "next/font/google";
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const comfortaa    = Comfortaa({ subsets: ["latin"], weight: ["600", "700"] });
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
 // ── Month metadata (2026) ──────────────────────────────────────────────────────
 const MONTH_META: Record<string, { days: number; startDay: number }> = {
   January:   { days: 31, startDay: 3 },

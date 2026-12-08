@@ -1,7 +1,7 @@
 import React from 'react'
 import { teachersData } from '@/data/teachersdata'
 import Image from 'next/image'
-import { Poppins } from 'next/font/google'
+import { Poppins } from '@/lib/fontsource'
 
 const poppins = Poppins({
   subsets: ['latin'],

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Comfortaa, Space_Grotesk } from "next/font/google";
+import { Comfortaa, Space_Grotesk } from "@/lib/fontsource";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],

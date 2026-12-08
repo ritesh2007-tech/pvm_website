@@ -2,18 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Space_Grotesk, Montserrat } from "next/font/google";
+import { Space_Grotesk } from "@/lib/fontsource";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-space-grotesk",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-montserrat",
 });
 
 interface AboutHeroProps {
@@ -47,7 +41,7 @@ export default function AboutHero({
   return (
     /* Outer section: white space on the left and right */
     <section
-      className={`${spaceGrotesk.variable} ${montserrat.variable} w-full bg-white px-2 sm:px-6 md:px-8 lg:px-5`}
+      className={`${spaceGrotesk.variable} w-full bg-white px-2 sm:px-6 md:px-8 lg:px-5`}
     >
       {/* Inner hero box: everything is clipped to this, with rounded bottom corners */}
       <div className="relative h-[75vh] min-h-[520px] w-full overflow-hidden rounded-b-3xl lg:rounded-b-[40px]">

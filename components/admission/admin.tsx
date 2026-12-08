@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Sora, Comfortaa } from "next/font/google";
+import { Sora, Comfortaa } from "@/lib/fontsource";
 
 const sora = Sora({ subsets: ["latin"], weight: ["500", "600", "700"] });
 const comfortaa = Comfortaa({ subsets: ["latin"], weight: ["400", "500"] });

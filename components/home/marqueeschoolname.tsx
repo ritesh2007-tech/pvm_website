@@ -1,7 +1,7 @@
 import React from 'react'
 import Marquee from 'react-fast-marquee'
 import Image from 'next/image'
-import { Anek_Tamil, Space_Grotesk } from 'next/font/google';
+import { Anek_Tamil, Space_Grotesk } from '@/lib/fontsource';
 
 
 const anekTamil = Anek_Tamil({

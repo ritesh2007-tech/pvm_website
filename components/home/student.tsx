@@ -4,7 +4,7 @@ import React, { useLayoutEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Sora, Comfortaa } from "next/font/google";
+import { Sora, Comfortaa } from "@/lib/fontsource";
 
 const sora = Sora({
   subsets: ["latin"],

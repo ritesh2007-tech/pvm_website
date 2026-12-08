@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sora, Comfortaa } from "next/font/google";
+import { Sora, Comfortaa } from "@/lib/fontsource";
 
 const sora = Sora({
   subsets: ["latin"],

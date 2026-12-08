@@ -1,6 +1,6 @@
 "use client";
 
-import { Space_Grotesk, Comfortaa } from "next/font/google";
+import { Space_Grotesk, Comfortaa } from "@/lib/fontsource";
 import { gallerysectiondata1, gallerysectiondata2 } from "@/data/gallerysection";
 import Image from "next/image";
 

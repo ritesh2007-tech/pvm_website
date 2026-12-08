@@ -1,12 +1,7 @@
 "use client";
 
-import { Montserrat, Space_Grotesk } from "next/font/google";
+import { Space_Grotesk } from "@/lib/fontsource";
 import { useEffect, useRef, useState } from "react";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "700", "800", "900"],
-});
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -103,7 +98,7 @@ export default function LocationSection({
       {/* ---------------- Copy, top-left ---------------- */}
       <div className="relative z-10 flex h-full flex-col justify-start px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
         <p
-          className={`${montserrat.className} mb-3 text-sm font-medium text-white/70 sm:text-base`}
+          className="font-[family-name:var(--font-montserrat)] mb-3 text-sm font-medium text-white/70 sm:text-base"
           style={{
             opacity: inView ? 1 : 0,
             transform: inView ? "translateY(0px)" : "translateY(10px)",
@@ -127,7 +122,7 @@ export default function LocationSection({
         </h2>
 
         <p
-          className={`${montserrat.className} mt-6 max-w-7xl text-base leading-relaxed text-white/80 sm:text-lg`}
+          className="font-[family-name:var(--font-montserrat)] mt-6 max-w-7xl text-base leading-relaxed text-white/80 sm:text-lg"
           style={{
             opacity: inView ? 1 : 0,
             transform: inView ? "translateY(0px)" : "translateY(14px)",
@@ -154,7 +149,7 @@ export default function LocationSection({
             />
             <circle cx="12" cy="9" r="2.4" stroke="#FFFFFF" strokeOpacity="0.8" strokeWidth="1.6" />
           </svg>
-          <span className={`${montserrat.className} text-xs font-medium tracking-wide text-white/80 sm:text-sm`}>
+          <span className="font-[family-name:var(--font-montserrat)] text-xs font-medium tracking-wide text-white/80 sm:text-sm">
             {coordinates}
           </span>
         </div>

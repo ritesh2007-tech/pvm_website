@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sora, Comfortaa } from "next/font/google";
+import { Sora, Comfortaa } from "@/lib/fontsource";
 import Image from "next/image";
 
 const sora = Sora({

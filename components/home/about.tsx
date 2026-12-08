@@ -6,7 +6,7 @@
  */
 
 import Image from "next/image";
-import { Space_Grotesk, Sora } from "next/font/google";
+import { Space_Grotesk, Sora } from "@/lib/fontsource";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";

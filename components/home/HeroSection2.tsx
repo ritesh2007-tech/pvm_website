@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Anek_Tamil, Comfortaa, Figtree, Montserrat } from "next/font/google";
+import { Anek_Tamil, Comfortaa, Figtree } from "@/lib/fontsource";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -10,12 +10,6 @@ const figtree = Figtree({
 const comfortaa = Comfortaa({
   subsets: ["latin"],
   weight: ["700"],
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["200", "700"],
   display: "swap",
 });
 
@@ -41,7 +35,7 @@ export default function HeroSection() {
         {/* Background video */}
         <video
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center portrait:object-[78%_center]"
-          poster="/images/frame_025.jpg"
+          poster="/images/poster/pvm.webp"
           autoPlay
           muted
           loop
@@ -65,7 +59,7 @@ export default function HeroSection() {
             {/* School name: swipes up between English and Tamil */}
             <style>{NAME_SWIPE}</style>
             <p className="mb-[1.5svh] grid overflow-hidden whitespace-nowrap text-[clamp(1.15rem,6vw,2rem)] leading-[1.7] landscape:text-[clamp(1.15rem,min(2.4vw,4.4svh),2.5rem)]">
-              <span className={`${montserrat.className} col-start-1 row-start-1 uppercase tracking-[0.03rem] animate-[name-swipe_4s_ease-in-out_infinite] motion-reduce:animate-none`}>
+              <span className="font-[family-name:var(--font-montserrat)] col-start-1 row-start-1 uppercase tracking-[0.03rem] animate-[name-swipe_4s_ease-in-out_infinite] motion-reduce:animate-none">
                 <span className="font-extralight">Prasan</span>{" "}
                 <span className="font-black">Vidya Mandir</span>
               </span>

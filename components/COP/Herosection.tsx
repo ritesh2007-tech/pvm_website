@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Fraunces, Instrument_Sans, Sora } from "next/font/google";
+import { Fraunces, Instrument_Sans, Sora } from "@/lib/fontsource";
 
 // Fraunces: a warm, editorial display serif with real optical personality —
 // the kind of face you see on Awwards-style storytelling sites.

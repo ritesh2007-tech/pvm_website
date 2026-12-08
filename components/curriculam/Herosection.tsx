@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Sora, Comfortaa } from "next/font/google";
+import { Sora, Comfortaa } from "@/lib/fontsource";
 
 const sora = Sora({
   subsets: ["latin"],

@@ -1,14 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Montserrat } from "next/font/google";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
@@ -76,7 +70,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`${montserrat.className} fixed inset-x-0 top-2 z-[9999] flex items-center justify-between px-4 sm:top-3 sm:px-6 md:top-4 md:px-8`}
+      className="font-[family-name:var(--font-montserrat)] fixed inset-x-0 top-2 z-[9999] flex items-center justify-between px-4 sm:top-3 sm:px-6 md:top-4 md:px-8"
     >
       {/* LEFT LOGO */}
       <a

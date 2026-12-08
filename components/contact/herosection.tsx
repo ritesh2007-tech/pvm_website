@@ -1,14 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Montserrat } from "next/font/google";
 import { humane } from "@/lib/font";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "700"],
-  variable: "--font-montserrat",
-});
 
 interface ContactHeroProps {
   address?: string;
@@ -34,7 +27,7 @@ export default function ContactHero({
 
   return (
     <section
-      className={`${montserrat.variable} ${humane.variable} relative w-full min-h-screen bg-black overflow-hidden`}
+      className={`${humane.variable} relative w-full min-h-screen bg-black overflow-hidden`}
     >
       {/* Giant "CONTACT US" title - slides in from above into its resting spot */}
       <h1

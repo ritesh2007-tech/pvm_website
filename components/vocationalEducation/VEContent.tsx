@@ -1,5 +1,5 @@
 import React from "react";
-import { Sora, Comfortaa } from "next/font/google";
+import { Sora, Comfortaa } from "@/lib/fontsource";
 
 const comfortaa = Comfortaa({
   subsets: ["latin"],

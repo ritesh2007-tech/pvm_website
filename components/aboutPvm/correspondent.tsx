@@ -3,15 +3,8 @@
 import { useMemo } from "react";
 import Image from "next/image";
 import localFont from "next/font/local";
-import { Montserrat } from "next/font/google";
 import { motion, type Variants } from "framer-motion";
 import { humane } from "@/lib/font";
-
-const montserrat = Montserrat({
-    subsets: ["latin"],
-    weight: ["400", "500", "600", "700", "800"],
-    variable: "--font-montserrat",
-});
 
 const fog = localFont({
     src: "./fonts/FogtwoNo5.ttf",
@@ -71,7 +64,7 @@ export default function CorrespondentSection() {
     const letters = useMemo(() => WORD.split(""), []);
 
     return (
-        <section className={`${montserrat.className} w-full bg-white`}>
+        <section className="font-[family-name:var(--font-montserrat)] w-full bg-white">
             {/*
               STAGE: every child is positioned in % / cqw of THIS box, so the layout
               scales uniformly on any screen, zoom level or window size.

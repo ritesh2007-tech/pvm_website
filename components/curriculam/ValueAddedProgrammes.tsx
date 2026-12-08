@@ -1,6 +1,6 @@
 "use client";
 
-import { Space_Grotesk, Sora, Comfortaa } from "next/font/google";
+import { Space_Grotesk, Sora, Comfortaa } from "@/lib/fontsource";
 import Image from "next/image";
 
 const spaceGrotesk = Space_Grotesk({

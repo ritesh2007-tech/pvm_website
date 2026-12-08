@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Montserrat, DM_Sans } from "next/font/google";
+import { DM_Sans } from "@/lib/fontsource";
 import {
   motion,
   useScroll,
@@ -11,12 +11,6 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import Image from "next/image";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-  variable: "--font-montserrat",
-});
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -199,7 +193,7 @@ export default function DarkScrollSection() {
   return (
     <section
       ref={sectionRef}
-      className={`${montserrat.variable} ${dmSans.variable} relative h-[350vh] bg-black`}
+      className={`${dmSans.variable} relative h-[350vh] bg-black`}
     >
       <div className="sticky top-0 h-screen overflow-hidden bg-white">
         {/* Expanding Black Background */}

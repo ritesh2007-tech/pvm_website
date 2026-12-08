@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import { Comfortaa, Sora, Space_Grotesk } from "next/font/google";
+import { Comfortaa, Sora, Space_Grotesk } from "@/lib/fontsource";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const comfortaa = Comfortaa({

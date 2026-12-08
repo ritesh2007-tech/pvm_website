@@ -7,7 +7,7 @@ import {
   Comfortaa,
   Sora,
   Space_Grotesk,
-} from "next/font/google";
+} from "@/lib/fontsource";
 
 const comfortaa = Comfortaa({
   subsets: ["latin"],

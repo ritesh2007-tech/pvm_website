@@ -1,15 +1,9 @@
-
 "use client";
 
-import Image from "next/image";
-import { Space_Grotesk, Comfortaa, Poppins } from "next/font/google";
+import { Space_Grotesk, Comfortaa } from "@/lib/fontsource";
 import { MapPin, Phone, Mail } from "lucide-react";
-import {
-  FaInstagram,
-  FaFacebook,
-  FaLinkedin,
-  FaYoutube,
-} from "react-icons/fa";
+import {FaInstagram,FaFacebook,FaLinkedin,FaYoutube,} 
+from "react-icons/fa";
 import MarquueeSchoolName from "../home/marqueeschoolname";
 
 const spaceGrotesk = Space_Grotesk({
@@ -17,24 +11,34 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700"],
-});
-
 const comfortaa = Comfortaa({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About PVM", href: "/AboutPVM" },
+  { label: "Admission", href: "https://app.schoolcanvas.com/AdmissionQE/registrationPVM&FormId=MTE3OQ==" },
+  { label: "Curriculum", href: "/Curriculum" },
+  { label: "Contact Us", href: "/Contact" },
+];
+
+const socialLinks = [
+  {label: "Instagram",Icon: FaInstagram,href: "https://www.instagram.com/prasanvidyamandir?obrf=MTFwdzY0cjhyYzBhdg==",},
+  {label: "Facebook",Icon: FaFacebook,href: "https://www.facebook.com/profile.php?id=100090942145355&rdid=BXpePUStlKDABgao&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1FTYv4ah1W%2F#",},
+  {label: "LinkedIn",Icon: FaLinkedin,href: "https://www.linkedin.com/company/pvmandir/",},
+  {label: "YouTube",Icon: FaYoutube,href: "https://youtube.com/@prasanvidyamandir?si=6zt6UwQxkvmh44kY",},
+];
+
 export default function Footer() {
   return (
-    <footer className="relative w-full min-h-[800px] bg-white text-black py-20 md:py-30">
+    <footer className="relative w-full bg-white text-black pt-20 pb-4 md:pt-30">
 
       {/* School Name Marquee */}
       <MarquueeSchoolName />
 
-      <div className="relative z-10 px-6 md:px-12 py-10">
+      <div className="relative z-10 px-6 md:px-12 pt-10">
 
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 items-start">
@@ -42,25 +46,8 @@ export default function Footer() {
           {/* Brand */}
           <div className="flex flex-col gap-4">
 
-            {/* Uncomment if you want logo + school name */}
-            {/*
-            <div className="flex items-center gap-2">
-              <Image
-                src="/images/logo.png"
-                width={40}
-                height={30}
-                alt="Prasan Vidya Mandir Logo"
-                className="rounded-full"
-              />
-
-              <h1 className={`${poppins.className} text-xl font-bold`}>
-                <span className="font-thin">PRASAN</span> VIDYA MANDIR
-              </h1>
-            </div>
-            */}
-
             <p
-              className={`${comfortaa.className} text-base text-black/60 leading-relaxed max-w-xs`}
+              className={`${comfortaa.className} text-sm md:text-base text-black/60 leading-relaxed max-w-xs`}
             >
               Nurturing students for Global Readiness with Indian Roots.
             </p>
@@ -70,41 +57,23 @@ export default function Footer() {
           <div className="flex flex-col gap-6">
 
             <h2
-              className={`${spaceGrotesk.className} font-bold text-2xl md:text-3xl`}
+              className={`${spaceGrotesk.className} font-bold text-xl md:text-3xl`}
             >
               Quick Links
             </h2>
 
             <div
-              className={`${comfortaa.className} flex flex-col gap-4 text-black text-base`}
+              className={`${comfortaa.className} flex flex-col gap-4 text-black text-sm md:text-base`}
             >
-              <a
-                href="/"
-                className="underline underline-offset-4 hover:text-black/60 transition"
-              >
-                <span className="text-[20px]">⤷</span> Home
-              </a>
-
-              <a
-                href="/AboutPVM"
-                className="underline underline-offset-4 hover:text-black/60 transition"
-              >
-                <span className="text-[20px]">⤷</span> About PVM
-              </a>
-
-              <a
-                href="/Curriculum"
-                className="underline underline-offset-4 hover:text-black/60 transition"
-              >
-                <span className="text-[20px]">⤷</span> Curriculum
-              </a>
-
-              <a
-                href="/Contact"
-                className="underline underline-offset-4 hover:text-black/60 transition"
-              >
-                <span className="text-[20px]">⤷</span> Contact Us
-              </a>
+              {quickLinks.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="underline underline-offset-4 hover:text-black/60 transition"
+                >
+                  <span className="text-base md:text-[20px]">⤷</span> {label}
+                </a>
+              ))}
             </div>
           </div>
 
@@ -112,13 +81,13 @@ export default function Footer() {
           <div className="flex flex-col gap-6">
 
             <h2
-              className={`${spaceGrotesk.className} font-bold text-2xl md:text-3xl`}
+              className={`${spaceGrotesk.className} font-bold text-xl md:text-3xl`}
             >
               Contact
             </h2>
 
             <div
-              className={`${comfortaa.className} text-base space-y-5 text-black/70`}
+              className={`${comfortaa.className} text-sm md:text-base space-y-5 text-black/70`}
             >
 
               <div className="flex items-start gap-3">
@@ -161,45 +130,22 @@ export default function Footer() {
           <div className="flex flex-col gap-6">
 
             <h2
-              className={`${spaceGrotesk.className} font-bold text-2xl md:text-3xl`}
+              className={`${spaceGrotesk.className} font-bold text-xl md:text-3xl`}
             >
               Follow Us
             </h2>
 
             <div className="flex items-center gap-3">
-
-              <a
-                href="https://www.instagram.com/prasanvidyamandir?obrf=MTFwdzY0cjhyYzBhdg=="
-                aria-label="Instagram"
-                className="p-3 rounded-full hover:bg-black hover:text-white transition text-[25px]"
-              >
-                <FaInstagram />
-              </a>
-
-              <a
-                href="https://www.facebook.com/profile.php?id=100090942145355&rdid=BXpePUStlKDABgao&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1FTYv4ah1W%2F#"
-                aria-label="Facebook"
-                className="p-3 rounded-full hover:bg-black hover:text-white transition text-[25px]"
-              >
-                <FaFacebook />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/company/pvmandir/"
-                aria-label="LinkedIn"
-                className="p-3 rounded-full hover:bg-black hover:text-white transition text-[25px]"
-              >
-                <FaLinkedin />
-              </a>
-
-              <a
-                href="https://youtube.com/@prasanvidyamandir?si=6zt6UwQxkvmh44kY"
-                aria-label="YouTube"
-                className="p-3 rounded-full hover:bg-black hover:text-white transition text-[25px]"
-              >
-                <FaYoutube />
-              </a>
-
+              {socialLinks.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="p-3 rounded-full hover:bg-black hover:text-white transition text-[20px] md:text-[25px]"
+                >
+                  <Icon />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -207,11 +153,11 @@ export default function Footer() {
 
         {/* Bottom Copyright */}
         <div
-          className={`${comfortaa.className} mt-16 w-full border-t border-black/10 pt-10 text-center text-sm text-black/50`}
+          className={`${comfortaa.className} mt-16 w-full border-t border-black/10 pt-10 text-center text-xs md:text-sm text-black/50`}
         >
           © 2026 Prasan Vidya Mandir. All rights reserved.
-        </div>      </div>
+        </div>
+      </div>
     </footer>
   );
 }
-

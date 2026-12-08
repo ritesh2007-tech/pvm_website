@@ -1,6 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
-import { Sora } from 'next/font/google'
+import { Sora } from '@/lib/fontsource'
 import { teachersExpressionData } from '@/data/teachersexpressiondata'
 
 const sora = Sora({

@@ -1,13 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { Montserrat, Anek_Tamil } from "next/font/google";
+import { Anek_Tamil } from "@/lib/fontsource";
 import Link from "next/link";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
-});
 const tamil = Anek_Tamil({
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
@@ -62,14 +58,14 @@ export default function HeroSection() {
 
         {/* Main heading */}
         <h1
-          className={`${montserrat.className} max-w-7xl text-2xl leading-tight tracking-tight text-white md:text-7xl lg:text-5xl`}
+          className="font-[family-name:var(--font-montserrat)] max-w-7xl text-2xl leading-tight tracking-tight text-white md:text-7xl lg:text-5xl"
         >
           <span className="font-thin">PRASAN</span>{" "}
           <span className="font-black">VIDYA MANDIR</span>
         </h1>
 
         {/* Two-line description */}
-        <p className={`${montserrat.className} mt-1 max-w-3xl text-[12px] text-white/80 sm:text-base`}>
+        <p className="font-[family-name:var(--font-montserrat)] mt-1 max-w-3xl text-[12px] text-white/80 sm:text-base">
           Recognized among the best, our strength lies in purposeful
           nurturing that shapes capable, compassionate and confident
           learners.
@@ -79,7 +75,7 @@ export default function HeroSection() {
         <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
           <a
             href="https://app.schoolcanvas.com/AdmissionQE/registrationPVM&FormId=MTE3OQ=="
-            className={`${montserrat.className} inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-medium text-black transition-transform active:scale-95 md:hover:scale-105`}
+            className="font-[family-name:var(--font-montserrat)] inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-medium text-black transition-transform active:scale-95 md:hover:scale-105"
           >
             Apply for Admission
             <ArrowRightIcon className="h-4 w-4" />
@@ -87,7 +83,7 @@ export default function HeroSection() {
 
           <Link
             href="/mandatory-public-disclosure"
-            className={`${montserrat.className} inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] md:text-sm font-medium text-black transition-transform active:scale-95 md:hover:scale-105`}
+            className="font-[family-name:var(--font-montserrat)] inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] md:text-sm font-medium text-black transition-transform active:scale-95 md:hover:scale-105"
           >
             Mandatory Disclosure
             <ArrowRightIcon className="h-4 w-4" />

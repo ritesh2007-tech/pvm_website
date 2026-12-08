@@ -2,18 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Space_Grotesk, Montserrat } from "next/font/google";
+import { Space_Grotesk } from "@/lib/fontsource";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-space-grotesk",
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-montserrat",
 });
 
 // Replace these with your own image paths (place files in /public/images)
@@ -106,7 +100,7 @@ export default function InfrastructureSection() {
   </h2>
 
   <p
-    className={`${montserrat.className} mt-4 max-w-xl text-base leading-relaxed text-white/80 md:text-lg`}
+    className="font-[family-name:var(--font-montserrat)] mt-4 max-w-xl text-base leading-relaxed text-white/80 md:text-lg"
   >
     Built to scale quietly, so everything running on top of it never has to think twice.
   </p>

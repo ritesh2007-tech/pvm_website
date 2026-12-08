@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import { Fraunces, Instrument_Sans } from "@/lib/fontsource";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
